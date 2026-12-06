@@ -303,6 +303,7 @@ func show_title(message := "") -> void:
 	var box := make_panel(Rect2(20,75,440,704))
 	add_label(box,Cartridge.version_name(cartridge).to_upper(),19,Cartridge.COLORS[cartridge])
 	add_label(box,"Apricorn Island",42)
+	add_label(box,str(ProjectSettings.get_setting("application/config/version")),16)
 	add_label(box,"A new route. A stronger team.
 How far can you go?",23)
 	add_button(box,"New Endless Run  →",request_new_game.bind(true))
@@ -322,6 +323,7 @@ func show_first_cartridge(message := "") -> void:
 	clear_ui()
 	var box := make_panel(Rect2(20,140,440,550))
 	add_label(box,"Apricorn Island",42)
+	add_label(box,str(ProjectSettings.get_setting("application/config/version")),16)
 	add_label(box,"Choose your first cartridge",24)
 	add_label(box,"Red and Blue have different wild Pokémon and items. Each version keeps its own Island Adventure and Endless Run saves.",19)
 	for version in [Cartridge.RED, Cartridge.BLUE]:
